@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My Dashboard</title>
+<style>
+  :root{
+    --nav-green:#a7fcd4;
+    --bg-top:#d4fbd8;
+    --bg-bottom:#bdf2c2;
+    --title-purple:#4b00cc;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Arial", sans-serif;
+    background: url('bgimage.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  /* NAV */
+  .top-left-text {
+ position: absolute;
+ top: 20px;
+ left: 55px;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text h1 {
+ margin: 0;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text p {
+ margin: 0;
+ color: rgb(227, 154, 9);
+}
+
+.top-left-text p {
+ margin: 0;
+color: rgb(227, 154, 9);
+}
+  .top-right-nav {
+ position: absolute;
+ top: 40px;
+right: 30px;
+}
+
+.top-right-nav ul {
+ list-style: none;
+ margin: 0;
+ padding: 0;
+ display: flex;
+ gap: 50px; /* equal spacing between items */
+align-items: center; /* Added to vertically align nav items */
+}
+
+.top-right-nav ul li {
+display: inline;
+}
+
+.top-right-nav ul li a {
+ color: rgb(110, 48, 254);
+ text-decoration: none;
+ font-weight: bold;
+ transition: color 0.3s;
+}
+
+.top-right-nav ul li a:hover {
+color: rgb(206, 3, 3);
+}
+.login-container {
+ background-color: rgb(252, 85, 207); /* light purple background */
+ padding: 12px 35px;
+ border-radius: 25px;
+ display: flex;  /* Changed from inline-block */
+ align-items: center; /* Added to vertically center content */
+}
+
+.login-container  {
+ color: rgb(23, 92, 5); /* keep same link color */
+ font-weight: bold;
+ text-decoration: none;
+ transition: color 0.3s;
+}
+
+.login-container a:hover {
+ color: rgb(200, 4, 4); /* same hover color */
+}
+
+  /* DASHBOARD WRAPPER */
+  .dashboard{
+    position:relative;
+    min-height:85vh;
+    background: rgba(255,255,255,0.6); /* slight overlay for readability */
+    padding:36px 40px 120px 40px;
+    text-align:center;
+    border-radius: 15px;
+    margin: 20px;
+  }
+
+  h1{
+    color:var(--title-purple);
+    font-size:36px;
+    margin:12px 0 34px;
+    letter-spacing:1px;
+  }
+
+  /* CARDS LAYOUT */
+  .cards{
+    display:flex;
+    justify-content:center;
+    gap:36px;
+    flex-wrap:wrap;
+    margin:0 auto;
+    max-width:1100px;
+  }
+
+  .card{
+    width:300px;
+    height:200px;
+    border-radius:14px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    text-align:center;
+  }
+
+  .card .content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    height:100%;
+    width:100%;
+  }
+
+  .badge-icons{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+
+  .card img{
+    display:block;
+    max-width:90px;
+    height:auto;
+  }
+
+  .badge-icons img:first-child{ width:56px; }
+  .badge-icons img:last-child{ width:72px; }
+
+  .blue-card{ background:#bfe0fb; }
+  .pink-card{ background:#f8cfcf; }
+  .yellow-card{ background:#ffd966; }
+
+  .label{
+    font-weight:800;
+    font-size:18px;
+    color:#000;
+    line-height:1.1;
+  }
+
+  .continue-btn{
+    margin:34px auto 0;
+    display:inline-block;
+    background:#cfcaf2;
+    border-radius:10px;
+    padding:12px 28px;
+    font-weight:800;
+    cursor:pointer;
+    border:none;
+  }
+
+  .runner{
+    position:absolute;
+    right:18px;
+    bottom:-6px;
+    pointer-events:none;
+  }
+  .runner img{ width:300px; height:auto; display:block; }
+
+  @media (max-width:880px){
+    .cards{ gap:18px; padding:0 20px; }
+    .card{ width:260px; height:190px; }
+    .runner img{ width:220px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-left-text">
+<div class="top-left-text">
+<h1>NeuroLearn</h1>
+<p>Personalized Learning for Neurodiverse Students</p>
+ </div>
+</div>
+<nav class="top-right-nav">
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Dashboard</a></li>
+<li><a href="#">Assessment</a></li>
+<li><a href="#">Profile</a></li>
+<li>
+<div class="login-container" onclick="window.location.href='login page.html'">
+<a href="#">Login</a>
+
+</div>
+</li>
+</ul>
+</nav>
+
+
+<section class="dashboard">
+  <h1>MY DASHBOARD</h1>
+
+  <div class="cards">
+
+    <div class="card blue-card">
+      <div class="content">
+        <img src="Reading books.png" alt="Current stage icon">
+        <div class="label">Current Stage</div>
+      </div>
+    </div>
+
+    <div class="card pink-card">
+      <div class="content">
+        <div class="badge-icons">
+          <img src="police badge.png" alt="badge small">
+          <img src="Reward badge with star and two ribbons.png" alt="badge big">
+        </div>
+        <div class="label">Badges Earned</div>
+      </div>
+    </div>
+
+    <div class="card yellow-card">
+      <div class="content">
+        <img src="star.png" alt="star">
+        <div class="label">Tokens Collected<br>120</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="continue-btn">Continue Learning</button>
+
+  <div class="runner">
+    <img src="Goal Achievement and Success run, Advancing on progress line.png" alt="Runner">
+  </div>
+</section>
+
+</body>
+</html>

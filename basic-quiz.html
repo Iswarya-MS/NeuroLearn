@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NeuroLearn – Basic Quiz</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  background: url('2ndlanding.jpeg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quiz-card{
+  width:420px;
+  background: rgba(115, 230, 253, 0.855);
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  padding:30px;
+  text-align:center;
+}
+
+.options button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  background:#fd8edd;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.options button:hover{
+  background:#56ea4e;
+  color:#fefdfd;
+}
+
+.score{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+}
+
+#popupContent{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:380px;
+  text-align:center;
+}
+
+#popupContent img{
+  width:120px;
+  margin-top:10px;
+}
+
+#popupContent button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-card">
+  <h2 id="title"></h2>
+
+  <!-- QUESTION WITH SPEAKER ICON -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+    <h3 id="question"></h3>
+    <span onclick="speakQuestion()" style="cursor:pointer;font-size:22px;">🔊</span>
+  </div>
+
+  <div id="options" class="options"></div>
+  <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<div id="popup">
+  <div id="popupContent">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<script>
+// ---------------- QUESTIONS ----------------
+const data = {
+  1: [
+    {q:"2 + 3 = ?",o:["3","4","5"],a:2},
+    {q:"Which number is bigger: 5 or 8?",o:["5","8"],a:1},
+    {q:"How many sides does a square have?",o:["3","4","5","6"],a:1},
+    {q:"What comes after 9?",o:["8","9","10"],a:2},
+    {q:"Count the number of apples 🍎🍎🍎 = ?",o:["2","3","4"],a:1},
+    {q:"Which is a vowel?",o:["A","B","C"],a:0},
+    {q:"Fill in the blank: The cat _____ milk.",o:["drink","drinks","drinking"],a:1},
+    {q:"Opposite of BIG is ___",o:["Tall","Small","Fast"],a:1},
+    {q:"Which is a naming word?",o:["Run","Dog","Quick"],a:1},
+    {q:"Choose the correct spelling:",o:["Aple","Apple","Appl"],a:1},
+    {q:"The sun gives us ___",o:["Water","Light","Food"],a:1},
+    {q:"Which is a living thing?",o:["Rock","Tree","Chair"],a:1},
+    {q:"We breathe ___",o:["Water","Air","Food"],a:1},
+    {q:"Which animal says 'meow'?",o:["Dog","Cat","Cow"],a:1},
+    {q:"Plants need ___ to grow.",o:["Water","Stone","Plastic"],a:0},
+    {q:"How many days are there in a week?",o:["5","6","7"],a:2},
+    {q:"What is our planet called?",o:["Mars","Earth","Moon"],a:1},
+    {q:"National animal of India?",o:["Lion","Elephant","Tiger"],a:2},
+    {q:"Which festival uses lights?",o:["Holi","Diwali","Pongal"],a:1},
+    {q:"What color is the sky?",o:["Green","Blue","Red"],a:1}
+  ]
+};
+
+// ---------------- FACTS ----------------
+const facts = {
+  1: [
+    { text:"🐙 <b>Octopuses have three hearts</b>", img:"facts/octopus.png" },
+    { text:"🍌 <b>Bananas are berries</b>", img:"facts/colors.png" },
+    { text:"🍯 <b>Honey never spoils</b>", img:"facts/honey.png" },
+    { text:"🎵 Songs make learning fun", img:"facts/music.png" },
+    { text:"🦩 <b>A group of flamingos is called flamboyance</b>", img:"facts/flamingo.png" }
+  ]
+};
+
+// ---------------- STORIES ----------------
+const stories = {
+  1:{
+    title:"The Little Turtle Who Kept Trying",
+    story:[
+      "Once there was a little turtle who wanted to climb a tall rock.",
+      "He slipped many times but did not give up.",
+      "Slowly and carefully, he reached the top."
+    ],
+    moral:"Never give up, even when things are hard."
+  }
+};
+
+// ---------------- STATE ----------------
+let level = +localStorage.getItem("level") || 1;
+let score = +localStorage.getItem("score") || 0;
+let i = +localStorage.getItem("qIndex") || 0;
+
+title.innerText = "BASIC LEVEL " + level;
+scoreEl = document.getElementById("score");
+scoreEl.innerText = score;
+
+// ---------------- LOAD QUESTION ----------------
+load();
+
+function load(){
+  window.speechSynthesis.cancel(); // stop previous speech
+
+  if(i === data[level].length){
+    showPopup(stories[level]);
+    return;
+  }
+
+  let q = data[level][i];
+  question.innerText = q.q;
+  options.innerHTML = "";
+
+  q.o.forEach((opt,idx)=>{
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = ()=>{
+      if(idx === q.a){ score += 5; }
+
+      localStorage.setItem("score", score);
+      scoreEl.innerText = score;
+
+      i++;
+      localStorage.setItem("qIndex", i);
+
+      if(i % 2 === 0 && i < data[level].length){
+        showPopup(facts[level][(i/2)-1]);
+      } else {
+        load();
+      }
+    };
+    options.appendChild(btn);
+  });
+}
+
+// ---------------- TEXT TO SPEECH ----------------
+function speakQuestion(){
+  const text = document.getElementById("question").innerText;
+  if(!text) return;
+
+  window.speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 0.9;
+  speech.pitch = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+// ---------------- POPUP ----------------
+function showPopup(content){
+  let html = "";
+
+  if(content.text){
+    html += `<p>${content.text}</p><img src="${content.img}">`;
+  }
+
+  if(content.title){
+    html += `<h3>${content.title}</h3>`;
+  }
+
+  if(content.story){
+    content.story.forEach(line=>{
+      html += `<p>${line}</p>`;
+    });
+  }
+
+  if(content.moral){
+    html += `<strong>Moral:</strong><p>${content.moral}</p>`;
+  }
+
+  popupText.innerHTML = html;
+  popup.style.display = "flex";
+}
+
+function closePopup(){
+  popup.style.display = "none";
+  load();
+}
+</script>
+
+</body>
+</html>

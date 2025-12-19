@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NeuroLearn – Advanced Quiz</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  background: url('2ndlanding.jpeg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quiz-card{
+  width:420px;
+  background: rgba(255,255,255,0.92);
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  padding:30px;
+  text-align:center;
+}
+
+.quiz-card h2{
+  margin:0;
+  font-size:24px;
+}
+
+.quiz-card h3{
+  margin:20px 0;
+  font-size:18px;
+}
+
+.options button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  background:#f0f0f0;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.options button:hover{
+  background:#222;
+  color:#fff;
+}
+
+.score{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+}
+
+#popupContent{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:380px;
+  text-align:center;
+}
+
+#popupContent h3{
+  margin-bottom:10px;
+}
+
+#popupContent p{
+  margin:6px 0;
+}
+
+#popupContent button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-card">
+  <h2 id="title"></h2>
+  <h3 id="question"></h3>
+  <div id="options" class="options"></div>
+  <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<div id="popup">
+  <div id="popupContent">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<script>
+// ---------------- QUESTIONS ----------------
+const data = {
+  1: [
+    { q:"What does brainstorming mainly help with?", o:["Memorizing facts","Generating ideas","Writing code"], a:1 },
+    { q:"Which tool is best for online brainstorming?", o:["Calculator","Mind map","Compass"], a:1 },
+    { q:"Which is an example of digital brainstorming?", o:["Group discussion","Sticky notes","Online whiteboard"], a:2 },
+    { q:"Why is brainstorming done in groups?", o:["To compete","To get diverse ideas","To finish quickly"], a:1 },
+    { q:"Which rule is important in brainstorming?", o:["Criticize ideas","Accept all ideas","Choose only one idea"], a:1 },
+
+    { q:"Which technology helps connect people globally?", o:["Internet","Electric fan","Radio"], a:0 },
+    { q:"What is a smartphone mainly used for today?", o:["Only calling","Communication & apps","Gaming only"], a:1 },
+    { q:"Which app is used for video meetings?", o:["Excel","Zoom","Paint"], a:1 },
+    { q:"Which device stores digital data?", o:["Notebook","Hard disk","Blackboard"], a:1 },
+    { q:"Which is an example of cloud storage?", o:["Google Drive","Pendrive","DVD"], a:0 },
+
+    { q:"Which skill helps generate creative tech ideas?", o:["Memory","Brainstorming","Speed"], a:1 },
+    { q:"What does AI stand for?", o:["Automatic Internet","Artificial Intelligence","Advanced Interface"], a:1 },
+    { q:"Which is an example of AI?", o:["Calculator","Voice assistant","Torch"], a:1 },
+    { q:"Why is brainstorming useful in technology projects?", o:["To copy ideas","To improve innovation","To reduce teamwork"], a:1 },
+    { q:"Which field uses brainstorming the most?", o:["Creative & tech fields","Only sports","Only cooking"], a:0 },
+
+    { q:"What does a search engine do?", o:["Stores files","Finds information","Plays music"], a:1 },
+    { q:"Which is a safe online practice?", o:["Sharing passwords","Strong passwords","Clicking unknown links"], a:1 },
+    { q:"Which tech skill is important for future jobs?", o:["Typing","Critical thinking","Memorizing"], a:1 },
+    { q:"What does 'innovation' mean?", o:["Copying ideas","Creating new solutions","Avoiding change"], a:1 },
+    { q:"Which helps improve brainstorming sessions?", o:["Fear of mistakes","Open thinking","Strict rules"], a:1 }
+  ],
+
+  2: [
+    { q:"What is the main goal of brainstorming in problem solving?", o:["One answer","Many possible solutions","Quick decision"], a:1 },
+    { q:"Which digital tool helps organize ideas visually?", o:["Spreadsheet","Mind-mapping software","Calculator"], a:1 },
+    { q:"Why should ideas not be judged during brainstorming?", o:["To save time","To encourage creativity","To reduce ideas"], a:1 },
+    { q:"Which is a benefit of group brainstorming?", o:["Limited thinking","Diverse perspectives","More confusion"], a:1 },
+    { q:"What is 'design thinking' related to?", o:["Art only","Creative problem solving","Math formulas"], a:1 },
+
+    { q:"Which technology uses data to learn patterns?", o:["AI","Printer","Scanner"], a:0 },
+    { q:"What does IoT stand for?", o:["Internet of Things","Input Output Tool","Internal Online Tech"], a:0 },
+    { q:"Which device is part of IoT?", o:["Smartwatch","Notebook","Pen"], a:0 },
+    { q:"What is the main use of big data?", o:["Store music","Analyze large data","Print documents"], a:1 },
+    { q:"Which tech helps in online education?", o:["Chalkboard","Learning platforms","Typewriter"], a:1 },
+
+    { q:"Which thinking skill improves innovation?", o:["Critical thinking","Guessing","Rote learning"], a:0 },
+    { q:"Why is brainstorming important before building an app?", o:["To copy others","To plan features","To test phones"], a:1 },
+    { q:"Which platform helps team collaboration?", o:["Email","Slack","Calculator"], a:1 },
+    { q:"Which technology helps protect online data?", o:["Cybersecurity","Bluetooth","GPS"], a:0 },
+    { q:"What is ethical use of technology?", o:["Hacking","Responsible usage","Ignoring rules"], a:1 },
+
+    { q:"Which tech trend focuses on automation?", o:["AI","Typewriting","Photography"], a:0 },
+    { q:"Which skill helps evaluate brainstormed ideas?", o:["Analysis","Speed","Luck"], a:0 },
+    { q:"Why is technology evolving fast?", o:["No rules","User needs & innovation","Less research"], a:1 },
+    { q:"Which is an example of digital creativity?", o:["Coding a game","Copying notes","Printing pages"], a:0 },
+    { q:"What is the first step in solving a tech problem?", o:["Coding","Understanding the problem","Testing"], a:1 }
+  ],
+
+  3: [
+    { q:"What makes brainstorming effective in advanced projects?", o:["Limited ideas","Structured creativity","Ignoring feedback"], a:1 },
+    { q:"Which method encourages deeper brainstorming?", o:["Mind mapping","Guesswork","Memorization"], a:0 },
+    { q:"Why is divergent thinking important?", o:["One solution","Multiple approaches","Fast answers"], a:1 },
+    { q:"Which role does feedback play in brainstorming?", o:["Stops ideas","Improves ideas","Confuses team"], a:1 },
+    { q:"What is innovation driven by?", o:["Fear","Creativity & problem-solving","Luck"], a:1 },
+
+    { q:"Which technology enables machines to think like humans?", o:["AI","Robotics only","Networking"], a:0 },
+    { q:"Which tech field focuses on data-driven decisions?", o:["Data Science","Web design","Animation"], a:0 },
+    { q:"What does machine learning depend on?", o:["Guessing","Data & algorithms","Manual coding only"], a:1 },
+    { q:"Which tech helps in virtual collaboration?", o:["VR","Fax","Pager"], a:0 },
+    { q:"What is the main benefit of cloud computing?", o:["Limited access","Scalability","Manual storage"], a:1 },
+
+    { q:"Why is brainstorming important in tech startups?", o:["To avoid ideas","To innovate solutions","To reduce teamwork"], a:1 },
+    { q:"Which factor improves creative thinking?", o:["Fear of failure","Open mindset","Strict control"], a:1 },
+    { q:"Which tech trend focuses on immersive experiences?", o:["VR/AR","Email","SMS"], a:0 },
+    { q:"What is responsible innovation?", o:["Ignoring impact","Ethical & sustainable tech","Fast development"], a:1 },
+    { q:"Which skill helps combine brainstorming with tech?", o:["Problem-solving","Memorization","Speed typing"], a:0 },
+
+    { q:"Why is adaptability important in today’s tech world?", o:["Tech is slow","Tech changes rapidly","No updates"], a:1 },
+    { q:"Which tool helps track brainstormed ideas?", o:["Project management tools","Calculator","Camera"], a:0 },
+    { q:"What does digital transformation mean?", o:["Using paper","Using digital tech to improve processes","Stopping technology"], a:1 },
+    { q:"Which quality is essential for future innovators?", o:["Curiosity","Fear","Rigidity"], a:0 },
+    { q:"What is the ultimate goal of brainstorming with technology?", o:["More meetings","Better solutions","Less thinking"], a:1 }
+  ]
+};
+
+
+// ---------------- FACTS ----------------
+const facts = {
+  1: [
+    "🧠 Brainstorming works best when ideas are shared without judgment.",
+    "💡 Many famous inventions started as simple brainstormed ideas.",
+    "🌐 The internet connects more than 5 billion people worldwide.",
+    "📱 Smartphones are more powerful than computers from the 1990s.",
+    "🎯 Writing ideas down improves creative thinking.",
+    "🤖 Artificial Intelligence can learn from data just like humans learn from experience.",
+    "☁️ Cloud computing allows access to data from anywhere in the world.",
+    "🧩 Creative problem-solving improves decision-making skills.",
+    "🔐 Strong passwords help protect digital identity.",
+    "🚀 Innovation often comes from combining old ideas in new ways."
+  ],
+
+  2: [
+    "🧠 Brainstorming in teams increases the variety of solutions.",
+    "📊 Data-driven thinking helps make better technology decisions.",
+    "🌍 Technology enables global collaboration in real time.",
+    "🛠️ Design thinking focuses on solving real user problems.",
+    "⚙️ Automation reduces repetitive work and saves time.",
+    "📡 IoT devices collect data to make systems smarter.",
+    "🧠 Learning new tech skills builds neural connections in the brain.",
+    "🔍 Critical thinking helps evaluate brainstormed ideas.",
+    "🧑‍💻 Cybersecurity protects systems from digital threats.",
+    "🏆 Consistent practice improves both creativity and technical skills."
+  ],
+
+  3: [
+    "🧠 Advanced brainstorming uses both creative and analytical thinking.",
+    "🤖 Machine learning models improve by learning from more data.",
+    "🌐 Digital transformation changes how industries work.",
+    "🧩 Complex problems are solved by breaking them into smaller parts.",
+    "📈 Innovation drives economic and technological growth.",
+    "🛰️ Satellites play a key role in communication and navigation.",
+    "🔬 Research and experimentation fuel technological progress.",
+    "⚖️ Ethical technology considers impact on people and society.",
+    "🌱 Sustainable technology focuses on long-term benefits.",
+    "🚀 The future belongs to those who adapt and keep learning."
+  ]
+};
+
+// ---------------- STORIES ----------------
+const stories = {
+  1: {
+    title: "The Idea That Changed the School",
+    story: [
+      "A group of students noticed that many classmates struggled to keep track of assignments.",
+      "Instead of complaining, they brainstormed ideas to solve the problem.",
+      "They designed a simple digital reminder system and shared it with teachers.",
+      "Soon, students became more organized and confident."
+    ],
+    moral: "Identifying problems and thinking creatively can lead to meaningful change."
+  },
+
+  2: {
+    title: "The Programmer’s Choice",
+    story: [
+      "A young programmer built a powerful application that could collect user data.",
+      "He realized that misusing the data could harm people’s privacy.",
+      "After careful thought, he chose to protect user data and follow ethical practices.",
+      "His honesty earned him long-term trust and respect."
+    ],
+    moral: "Ethical decisions in technology build trust and lasting success."
+  },
+
+  3: {
+    title: "The Startup That Listened",
+    story: [
+      "A startup launched a product that did not perform well in the market.",
+      "Instead of quitting, the team listened to user feedback and brainstormed improvements.",
+      "They redesigned the product based on real needs and improved its quality.",
+      "The startup succeeded because it valued learning and adaptability."
+    ],
+    moral: "Listening, learning, and adapting are keys to long-term success."
+  }
+};
+
+
+// ---------------- STATE ----------------
+let level = +localStorage.getItem("level");
+let score = +localStorage.getItem("score");
+let i = +localStorage.getItem("qIndex");
+
+title.innerText = "ADVANCED LEVEL " + level;
+document.getElementById("score").innerText = score;
+
+// ---------------- FUNCTIONS ----------------
+load();
+
+function load(){
+  if(i === data[level].length){
+    showPopup(stories[level]);
+    return;
+  }
+
+  let q = data[level][i];
+  question.innerText = q.q;
+  options.innerHTML = "";
+
+  q.o.forEach((opt,idx)=>{
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = ()=>{
+      if(idx === q.a){
+        score += 5;
+        localStorage.setItem("score", score);
+        document.getElementById("score").innerText = score;
+      }
+
+      i++;
+      localStorage.setItem("qIndex", i);
+
+      if(i % 2 === 0 && i < data[level].length){
+        showPopup({ story:[ facts[level][(i/2)-1] ] });
+      } else {
+        load();
+      }
+    };
+    options.appendChild(btn);
+  });
+}
+
+// ---------------- POPUP ----------------
+function showPopup(content){
+  let html = "";
+
+  if(content.title){
+    html += `<h3>${content.title}</h3>`;
+  }
+
+  if(content.story){
+    content.story.forEach(line=>{
+      html += `<p>${line}</p>`;
+    });
+  }
+
+  if(content.moral){
+    html += `<strong>Moral:</strong><p>${content.moral}</p>`;
+  }
+
+  popupText.innerHTML = html;
+  popup.style.display = "flex";
+}
+
+function closePopup(){
+  popup.style.display = "none";
+
+  if(i === data[level].length){
+    let maxMarks = data[level].length * 5;
+    let percentage = (score / maxMarks) * 100;
+
+    if(percentage >= 60){
+      if(level < 3){
+        localStorage.setItem("level", level + 1);
+        localStorage.setItem("score", 0);
+        localStorage.setItem("qIndex", 0);
+        alert("Passed! Score: " + percentage.toFixed(0) + "%");
+        location.reload();
+      } else {
+        alert("🎉 All Levels Completed!");
+      }
+    } else {
+      alert("Failed! Score: " + percentage.toFixed(0) + "%");
+      location.href = "advanced-quiz.html";
+    }
+  } else {
+    load();
+  }
+}
+</script>
+
+</body>
+</html>

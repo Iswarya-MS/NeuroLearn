@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NeuroLearn – Beginner Quiz</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  background: url('2ndlanding.jpeg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quiz-card{
+  width:420px;
+  background: rgba(255,255,255,0.92);
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  padding:30px;
+  text-align:center;
+}
+
+.quiz-card h2{
+  margin:0;
+  font-size:24px;
+}
+
+.quiz-card h3{
+  margin:20px 0;
+  font-size:18px;
+}
+
+.options button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  background:#f0f0f0;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.options button:hover{
+  background:#222;
+  color:#fff;
+}
+
+.score{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+}
+
+#popupContent{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:380px;
+  text-align:center;
+}
+
+#popupContent h3{
+  margin-bottom:10px;
+}
+
+#popupContent p{
+  margin:6px 0;
+}
+
+#popupContent button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-card">
+  <h2 id="title"></h2>
+  <h3 id="question"></h3>
+  <div id="options" class="options"></div>
+  <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<div id="popup">
+  <div id="popupContent">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<script>
+// ---------------- QUESTIONS ----------------
+const data = {
+  1: [
+    {q:"5 + 3 = ?", o:["7","8","9"], a:1},
+    {q:"10 - 4 = ?", o:["5","6","7"], a:1},
+    {q:"Which number comes before 20?", o:["18","19","21"], a:1},
+    {q:"How many sides does a triangle have?", o:["3","4","5"], a:0},
+    {q:"What is double of 6?", o:["10","12","14"], a:1},
+
+    {q:"Choose the correct vowel:", o:["B","E","D"], a:1},
+    {q:"Fill in: She ___ happy.", o:["is","are","am"], a:0},
+    {q:"Opposite of HOT is ___", o:["Warm","Cold","Heat"], a:1},
+    {q:"Which is an action word?", o:["Run","Dog","Blue"], a:0},
+    {q:"Plural of 'cat' is ___", o:["cats","cates","cat"], a:0},
+
+    {q:"Which animal can fly?", o:["Dog","Bird","Cow"], a:1},
+    {q:"What do plants need to make food?", o:["Sunlight","Moonlight","Fire"], a:0},
+    {q:"Which sense organ helps us see?", o:["Ear","Eye","Nose"], a:1},
+    {q:"Which is NOT living?", o:["Tree","Rock","Cat"], a:1},
+    {q:"Which part of plant is green?", o:["Root","Stem","Leaf"], a:2},
+
+    {q:"How many months are in a year?", o:["10","11","12"], a:2},
+    {q:"Which day comes after Friday?", o:["Thursday","Saturday","Sunday"], a:1},
+    {q:"Which planet do we live on?", o:["Mars","Earth","Venus"], a:1},
+    {q:"National bird of India?", o:["Peacock","Crow","Sparrow"], a:0},
+    {q:"Which festival has colors?", o:["Diwali","Holi","Christmas"], a:1}
+  ],
+
+  2: [
+    {q:"25 + 15 = ?", o:["35","40","45"], a:1},
+    {q:"30 - 18 = ?", o:["10","12","14"], a:1},
+    {q:"7 × 5 = ?", o:["30","35","40"], a:1},
+    {q:"What is half of 20?", o:["5","10","15"], a:1},
+    {q:"Which number is divisible by 2?", o:["9","11","14"], a:2},
+
+    {q:"Choose correct sentence:", o:[
+      "She go to school",
+      "She goes to school",
+      "She going to school"], a:1},
+    {q:"Synonym of FAST?", o:["Quick","Slow","Late"], a:0},
+    {q:"Identify adjective: A tall boy", o:["Boy","Tall","A"], a:1},
+    {q:"Fill in: They ___ playing.", o:["is","are","am"], a:1},
+    {q:"Plural of 'tooth' is ___", o:["tooths","teeth","toothes"], a:1},
+
+    {q:"Which organ helps us breathe?", o:["Heart","Lungs","Brain"], a:1},
+    {q:"Which gas do humans breathe in?", o:["Oxygen","Carbon dioxide","Nitrogen"], a:0},
+    {q:"Which is a source of water?", o:["River","Road","Hill"], a:0},
+    {q:"Which planet is called Red Planet?", o:["Earth","Mars","Jupiter"], a:1},
+    {q:"Which material attracts iron?", o:["Plastic","Wood","Magnet"], a:2},
+
+    {q:"Capital of Tamil Nadu?", o:["Madurai","Chennai","Trichy"], a:1},
+    {q:"Who is the Prime Minister of India?", o:["President","Prime Minister","Governor"], a:1},
+    {q:"Direction opposite to East?", o:["West","North","South"], a:0},
+    {q:"Which is a renewable resource?", o:["Coal","Solar","Petrol"], a:1},
+    {q:"Which continent is largest?", o:["Asia","Africa","Europe"], a:0}
+  ],
+
+  3: [
+    {q:"45 + 55 = ?", o:["90","100","110"], a:1},
+    {q:"72 ÷ 8 = ?", o:["7","8","9"], a:2},
+    {q:"Square of 9 = ?", o:["18","81","27"], a:1},
+    {q:"Find perimeter of rectangle (5,3)", o:["16","15","10"], a:0},
+    {q:"Which is a composite number?", o:["11","13","15"], a:2},
+
+    {q:"Identify verb: She sings well.", o:["She","Sings","Well"], a:1},
+    {q:"Antonym of BRAVE?", o:["Fearful","Strong","Bold"], a:0},
+    {q:"Change to past tense: He eats.", o:["Ate","Eaten","Eating"], a:0},
+    {q:"Correct sentence:", o:[
+      "They is happy",
+      "They are happy",
+      "They am happy"], a:1},
+    {q:"Figure of speech: Stars danced", o:[
+      "Simile",
+      "Metaphor",
+      "Personification"], a:2},
+
+    {q:"Which blood group is universal donor?", o:["A","B","O"], a:2},
+    {q:"What part of cell controls activities?", o:["Nucleus","Mitochondria","Ribosome"], a:0},
+    {q:"Which force pulls objects to Earth?", o:["Magnetism","Gravity","Friction"], a:1},
+    {q:"Which organ filters blood?", o:["Heart","Kidney","Liver"], a:1},
+    {q:"Largest planet in solar system?", o:["Earth","Saturn","Jupiter"], a:2},
+
+    {q:"Who wrote Indian Constitution?", o:[
+      "Mahatma Gandhi",
+      "B.R. Ambedkar",
+      "Jawaharlal Nehru"], a:1},
+    {q:"What is democracy?", o:[
+      "Rule by king",
+      "Rule by people",
+      "Rule by army"], a:1},
+    {q:"Which year did India get independence?", o:[
+      "1945","1947","1950"], a:1},
+    {q:"What is climate?", o:[
+      "Daily weather",
+      "Long-term weather",
+      "Season"], a:1},
+    {q:"Why are laws important?", o:[
+      "To maintain order",
+      "For fun",
+      "To punish all"], a:0}
+  ]
+};
+
+
+// ---------------- FACTS ----------------
+const facts = {
+  1: [
+    "🧠 Your brain grows stronger every time you learn something new!",
+    "🐶 Dogs can understand more than 100 words.",
+    "🌈 Rainbows are made when sunlight passes through water drops.",
+    "🦋 Butterflies taste food using their feet.",
+    "⭐ Learning numbers helps your brain think faster.",
+    "🐘 Elephants never forget what they learn.",
+    "🍎 Apples float in water because they have air inside.",
+    "🎨 Drawing and coloring improve memory.",
+    "🌍 Earth is the only planet known to support life.",
+    "🎉 Smiling while learning helps you remember better!"
+  ],
+
+  2: [
+    "🚀 Practice helps your brain store information longer.",
+    "🧠 Reading daily improves vocabulary and focus.",
+    "🌳 Trees give us oxygen to breathe.",
+    "🐝 Bees help plants grow by pollination.",
+    "📚 Learning new words makes communication easier.",
+    "🌞 The Sun is a huge ball of hot gases.",
+    "🎵 Music can help improve concentration.",
+    "💧 Drinking water helps the brain work better.",
+    "🧩 Solving puzzles improves problem-solving skills.",
+    "🌍 Recycling helps protect our planet."
+  ],
+
+  3: [
+    "🌟 Your brain forms new connections when you solve problems.",
+    "🧠 Challenging tasks help intelligence grow.",
+    "⚡ Electricity travels very fast through wires.",
+    "🧬 Every human has a unique DNA.",
+    "📖 Reading improves imagination and thinking skills.",
+    "🌎 Climate affects how people live around the world.",
+    "🔬 Science helps us understand how things work.",
+    "🕰️ Time management improves success in studies.",
+    "🌱 Small daily efforts lead to big achievements.",
+    "🏆 Consistency is the key to mastering any skill."
+  ]
+};
+
+
+// ---------------- STORIES ----------------
+const stories = {
+  1: {
+    title: "The Curious Rabbit",
+    story: [
+      "A curious rabbit wanted to learn how the forest worked.",
+      "Instead of jumping everywhere, he watched and listened carefully.",
+      "Soon, the rabbit understood which paths were safe and which were not."
+    ],
+    moral: "Learning patiently helps us make better choices."
+  },
+
+  2: {
+    title: "The Helpful Ant",
+    story: [
+      "A small ant saw her friends struggling to carry food.",
+      "She called others and worked together with them.",
+      "Together, they finished the work faster and happily."
+    ],
+    moral: "Teamwork makes difficult tasks easier."
+  },
+
+  3: {
+    title: "The Honest Clock",
+    story: [
+      "A clock always showed the correct time, even when others were wrong.",
+      "People trusted the clock and depended on it every day.",
+      "The clock became important because it was always truthful."
+    ],
+    moral: "Honesty builds trust and respect."
+  }
+};
+
+
+// ---------------- STATE ----------------
+let level = +localStorage.getItem("level");
+let score = +localStorage.getItem("score");
+let i = +localStorage.getItem("qIndex");
+
+title.innerText = "BEGINNER LEVEL " + level;
+document.getElementById("score").innerText = score;
+
+// ---------------- FUNCTIONS ----------------
+load();
+
+function load(){
+  if(i === data[level].length){
+    showPopup(stories[level]);
+    return;
+  }
+
+  let q = data[level][i];
+  question.innerText = q.q;
+  options.innerHTML = "";
+
+  q.o.forEach((opt,idx)=>{
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = ()=>{
+      if(idx === q.a){
+        score += 5;
+        localStorage.setItem("score", score);
+        document.getElementById("score").innerText = score;
+      }
+
+      i++;
+      localStorage.setItem("qIndex", i);
+
+      if(i % 2 === 0 && i < data[level].length){
+        showPopup({ story:[ facts[level][(i/2)-1] ] });
+      } else {
+        load();
+      }
+    };
+    options.appendChild(btn);
+  });
+}
+
+// ---------------- POPUP ----------------
+function showPopup(content){
+  let html = "";
+
+  if(content.title){
+    html += `<h3>${content.title}</h3>`;
+  }
+
+  if(content.story){
+    content.story.forEach(line=>{
+      html += `<p>${line}</p>`;
+    });
+  }
+
+  if(content.moral){
+    html += `<strong>Moral:</strong><p>${content.moral}</p>`;
+  }
+
+  popupText.innerHTML = html;
+  popup.style.display = "flex";
+}
+
+function closePopup(){
+  popup.style.display = "none";
+
+  if(i === data[level].length){
+    let maxMarks = data[level].length * 5;
+    let percentage = (score / maxMarks) * 100;
+
+    if(percentage >= 60){
+      if(level < 3){
+        localStorage.setItem("level", level + 1);
+        localStorage.setItem("score", 0);
+        localStorage.setItem("qIndex", 0);
+        alert("Passed! Score: " + percentage.toFixed(0) + "%");
+        location.reload();
+      } else {
+        alert("🎉 All Levels Completed!");
+      }
+    } else {
+      alert("Failed! Score: " + percentage.toFixed(0) + "%");
+      location.href = "beginner-quiz.html";
+    }
+  } else {
+    load();
+  }
+}
+</script>
+
+</body>
+</html>

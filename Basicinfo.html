@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NeuroLearn Basic Information</title>
+<style>
+  /* Body and background with full background image */
+   body {
+  background-image: url('bgimg.jpg')no-repeat center center fixed;
+  padding:0;
+  display:block;
+ margin: 0 auto;
+
+ font-family: Arial, sans-serif;
+}
+ .bg {
+     position: relative;
+     top: 0;
+     left: 0;
+     width:100%;
+     height: 100vh;
+     z-index:-1;
+}
+.bg img{
+  width: 100%;
+  height: 100vh;
+  object-fit:cover;
+}
+
+.top-left-text h1 {
+ margin: 0;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text p {
+ margin: 0;
+ color: rgb(227, 154, 9);
+}
+
+.top-left-text p {
+ margin: 0;
+color: rgb(227, 154, 9);
+}
+
+  /* Pink info box */
+  .info-box {
+    background-color: #de6dc3; /* pink */
+    width: 320px;
+    position: absolute;
+    top:100px;
+    left:600px;
+    border-radius: 15px;
+    padding: 25px 25px 40px;
+    margin: 80px auto 0;
+    text-align: center;
+    color: #222b80; /* dark blue text */
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .info-box h2 {
+    margin: 0 0 20px 0;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  /* Form styling */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .input-group {
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+  }
+  .input-group .icon {
+    font-size: 16px;
+    margin-right: 10px;
+    color: #22712a; /* green icon color */
+  }
+  input[type="text"],
+  input[type="number"] {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  select {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+  }
+
+  /* Submit button */
+  button {
+    margin-top: 15px;
+    background-color: #57e4ff; /* bright cyan */
+    border: none;
+    color: #00396b;
+    font-weight: bold;
+    border-radius: 15px;
+    padding: 8px 30px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #31d4ff;
+  }
+
+  /* Bottom landscape hill */
+
+</style>
+</head>
+<body>
+
+<div class="top-left-text">
+<div class="top-left-text">
+<h1>NeuroLearn</h1>
+<p>Personalized Learning for Neurodiverse Students</p>
+ </div>
+</div>
+  <div class="bg">
+    <img src="bgimage.jpg" alt="Full image">
+  </div>
+<div class="info-box">
+  <h2>BASIC INFORMATION</h2>
+  <form>
+    <div class="input-group">
+      <span class="icon">👤</span>
+      <input type="text" placeholder="Full name" required />
+    </div>
+    <div class="input-group">
+      <span class="icon">⚧</span>
+      <select required>
+        <option value="" disabled selected>Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <span class="icon">🎂</span>
+      <input type="number" placeholder="Age" min="0" max="120" required />
+    </div>
+    <div class="input-group">
+      <span class="icon">📚</span>
+      <select required>
+        <option value="" disabled selected>Prior Knowledge</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <span class="icon">🎓</span>
+      <input type="text" placeholder="Academic Background" required />
+    </div>
+    <button type="submit"class="btn"onclick="window.location.href='stages.html'">Submit</button>
+  </form>
+</div>
+
+
+
+</body>
+</html>

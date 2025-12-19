@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NeuroLearn – Intermediate Quiz</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  background: url('2ndlanding.jpeg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quiz-card{
+  width:420px;
+  background: rgba(255,255,255,0.92);
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  padding:30px;
+  text-align:center;
+}
+
+.quiz-card h2{
+  margin:0;
+  font-size:24px;
+}
+
+.quiz-card h3{
+  margin:20px 0;
+  font-size:18px;
+}
+
+.options button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  background:#f0f0f0;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.options button:hover{
+  background:#222;
+  color:#fff;
+}
+
+.score{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+/* POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  align-items:center;
+  justify-content:center;
+}
+
+#popupContent{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  width:380px;
+  text-align:center;
+}
+
+#popupContent h3{
+  margin-bottom:10px;
+}
+
+#popupContent p{
+  margin:6px 0;
+}
+
+#popupContent button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-card">
+  <h2 id="title"></h2>
+  <h3 id="question"></h3>
+  <div id="options" class="options"></div>
+  <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<div id="popup">
+  <div id="popupContent">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<script>
+// ---------------- QUESTIONS ----------------
+const data = {
+  1: [
+    { q:"18 + 27 = ?", o:["35","45","55"], a:1 },
+    { q:"50 - 23 = ?", o:["27","26","25"], a:0 },
+    { q:"9 × 4 = ?", o:["32","36","40"], a:1 },
+    { q:"What is 1/3 of 12?", o:["3","4","6"], a:1 },
+    { q:"Which number is divisible by 3?", o:["14","18","22"], a:1 },
+
+    { q:"Choose correct sentence:", o:[
+      "He don't like milk",
+      "He doesn't like milk",
+      "He didn't likes milk"], a:1 },
+    { q:"Synonym of STRONG?", o:["Weak","Powerful","Thin"], a:1 },
+    { q:"Identify the verb: She quickly runs.", o:["Quickly","Runs","She"], a:1 },
+    { q:"Fill in: I ___ finished my work.", o:["have","has","had"], a:0 },
+    { q:"Plural of 'mouse' is ___", o:["mouses","mice","mouse"], a:1 },
+
+    { q:"Which organ controls the body?", o:["Heart","Brain","Lungs"], a:1 },
+    { q:"Which planet is closest to the Sun?", o:["Venus","Earth","Mercury"], a:2 },
+    { q:"Which gas supports burning?", o:["Oxygen","Carbon dioxide","Nitrogen"], a:0 },
+    { q:"Which part of plant makes food?", o:["Root","Leaf","Stem"], a:1 },
+    { q:"Which sense organ helps balance?", o:["Eye","Ear","Skin"], a:1 },
+
+    { q:"Capital of Karnataka?", o:["Mysuru","Bengaluru","Hubli"], a:1 },
+    { q:"Who wrote the National Anthem of India?", o:[
+      "Rabindranath Tagore",
+      "Bankim Chandra",
+      "Subhash Bose"], a:0 },
+    { q:"Which ocean is the largest?", o:["Atlantic","Indian","Pacific"], a:2 },
+    { q:"Which is a non-renewable resource?", o:["Wind","Solar","Coal"], a:2 },
+    { q:"Which country is called the Land of Rising Sun?", o:[
+      "China","Japan","Korea"], a:1 }
+  ],
+
+  2: [
+    { q:"64 ÷ 8 = ?", o:["6","7","8"], a:2 },
+    { q:"35 + 48 = ?", o:["83","73","93"], a:0 },
+    { q:"15 × 6 = ?", o:["80","90","100"], a:1 },
+    { q:"What is 25% of 80?", o:["15","20","25"], a:1 },
+    { q:"Which number is prime?", o:["21","29","35"], a:1 },
+
+    { q:"Identify adjective: A beautiful garden", o:[
+      "Garden","Beautiful","A"], a:1 },
+    { q:"Antonym of SILENT?", o:["Quiet","Noisy","Soft"], a:1 },
+    { q:"Change to past tense: She writes.", o:[
+      "Wrote","Written","Writing"], a:0 },
+    { q:"Choose correct option: Neither Ram nor Ravi ___ late.", o:[
+      "are","were","is"], a:2 },
+    { q:"Plural of 'foot' is ___", o:[
+      "foots","feet","foot"], a:1 },
+
+    { q:"Which vitamin is given by sunlight?", o:[
+      "Vitamin A","Vitamin C","Vitamin D"], a:2 },
+    { q:"Which force slows moving objects?", o:[
+      "Gravity","Friction","Magnetism"], a:1 },
+    { q:"Which organ removes waste from blood?", o:[
+      "Liver","Kidney","Heart"], a:1 },
+    { q:"Which planet has rings?", o:[
+      "Mars","Saturn","Venus"], a:1 },
+    { q:"What type of energy is wind energy?", o:[
+      "Non-renewable","Renewable","Chemical"], a:1 },
+
+    { q:"Who was the first President of India?", o:[
+      "Dr. Rajendra Prasad",
+      "Jawaharlal Nehru",
+      "Sardar Patel"], a:0 },
+    { q:"Which latitude is called Equator?", o:[
+      "0°","23.5°","90°"], a:0 },
+    { q:"Which river is the longest in India?", o:[
+      "Ganga","Yamuna","Godavari"], a:0 },
+    { q:"Which is a Union Territory?", o:[
+      "Kerala","Delhi","Tamil Nadu"], a:1 },
+    { q:"Which movement was started by Mahatma Gandhi?", o:[
+      "Quit India","Swadeshi","Civil Disobedience"], a:2 }
+  ],
+
+  3: [
+    { q:"Simplify: (12 × 4) − 10", o:["38","48","58"], a:0 },
+    { q:"Find average of 10, 20, 30", o:["20","25","30"], a:0 },
+    { q:"What is cube of 4?", o:["16","64","32"], a:1 },
+    { q:"Which fraction is equivalent to 1/2?", o:[
+      "2/4","3/5","4/6"], a:0 },
+    { q:"Which number is divisible by 9?", o:[
+      "54","52","56"], a:0 },
+
+    { q:"Identify adverb: He spoke softly.", o:[
+      "He","Spoke","Softly"], a:2 },
+    { q:"Change to passive voice: They built a house.", o:[
+      "A house was built by them",
+      "A house is built by them",
+      "A house has built by them"], a:0 },
+    { q:"Antonym of ANCIENT?", o:[
+      "Old","Modern","Past"], a:1 },
+    { q:"Choose correct sentence:", o:[
+      "She has finished work",
+      "She have finished work",
+      "She finished has work"], a:0 },
+    { q:"Figure of speech: The wind whispered", o:[
+      "Simile","Personification","Metaphor"], a:1 },
+
+    { q:"Which part of brain controls balance?", o:[
+      "Cerebrum","Cerebellum","Medulla"], a:1 },
+    { q:"What type of blood vessels carry blood away from heart?", o:[
+      "Veins","Capillaries","Arteries"], a:2 },
+    { q:"Which gas is released during respiration?", o:[
+      "Oxygen","Carbon dioxide","Nitrogen"], a:1 },
+    { q:"Which metal is liquid at room temperature?", o:[
+      "Iron","Mercury","Aluminium"], a:1 },
+    { q:"Which planet has the fastest rotation?", o:[
+      "Earth","Jupiter","Mars"], a:1 },
+
+    { q:"Who is known as Iron Man of India?", o:[
+      "Subhash Bose","Sardar Patel","B.R. Ambedkar"], a:1 },
+    { q:"Which year did the Constitution of India come into effect?", o:[
+      "1947","1950","1952"], a:1 },
+    { q:"Which continent has the most countries?", o:[
+      "Asia","Africa","Europe"], a:1 },
+    { q:"What is population density?", o:[
+      "People per area",
+      "Total population",
+      "Birth rate"], a:0 },
+    { q:"Why are forests important?", o:[
+      "Provide oxygen",
+      "Control climate",
+      "All of the above"], a:2 }
+  ]
+};
+
+
+// ---------------- FACTS ----------------
+const facts = {
+  1: [
+    "🧠 The brain uses about 20% of the body’s total energy.",
+    "📐 Learning math improves logical thinking skills.",
+    "🌍 Earth takes about 365 days to go around the Sun.",
+    "🦷 Humans have two sets of teeth in their lifetime.",
+    "📚 Reading regularly improves memory and focus.",
+    "🌱 Plants make their own food using sunlight.",
+    "🎵 Music can help reduce stress while studying.",
+    "🧩 Solving puzzles strengthens problem-solving skills.",
+    "💧 The human body is made up of about 60% water.",
+    "⭐ Practicing daily helps skills become stronger."
+  ],
+
+  2: [
+    "⚡ Electricity travels close to the speed of light.",
+    "🧠 The brain forms new connections when you learn new things.",
+    "🌞 Sunlight helps the body produce Vitamin D.",
+    "🌊 Oceans cover more than 70% of Earth’s surface.",
+    "📖 Writing notes helps remember concepts better.",
+    "🫀 The heart beats about 100,000 times a day.",
+    "🌬️ Wind energy is a clean and renewable resource.",
+    "🧪 Science experiments help us understand the world.",
+    "⏰ Managing time improves academic performance.",
+    "🏃 Exercise increases blood flow to the brain."
+  ],
+
+  3: [
+    "🔬 The human body is made of trillions of cells.",
+    "🧠 Challenging your brain improves intelligence.",
+    "🌎 Climate affects how people live in different places.",
+    "⚙️ Simple machines make work easier.",
+    "📊 Graphs help us understand data quickly.",
+    "🩸 Blood circulates throughout the body in about a minute.",
+    "🛰️ Satellites help in communication and weather prediction.",
+    "🌱 Small daily learning leads to big achievements.",
+    "📜 Laws help maintain order in society.",
+    "🏆 Consistency is more important than speed in learning."
+  ]
+};
+
+
+// ---------------- STORIES ----------------
+const stories = {
+  1: {
+    title: "The Boy Who Learned to Plan",
+    story: [
+      "A boy always rushed to finish his homework at the last minute.",
+      "Because of this, he often made small mistakes.",
+      "One day, he decided to plan his work and divide it into steps.",
+      "Slowly, his work became better and his confidence grew."
+    ],
+    moral: "Planning and patience lead to better results."
+  },
+
+  2: {
+    title: "The Bridge Builders",
+    story: [
+      "Two villages were separated by a river and often argued with each other.",
+      "A group of children decided to work together to build a small bridge.",
+      "As they worked, the villagers also started helping one another.",
+      "Soon, the bridge connected not just the land, but the people too."
+    ],
+    moral: "Cooperation can solve even big problems."
+  },
+
+  3: {
+    title: "The Lantern in the Storm",
+    story: [
+      "During a stormy night, a small lantern kept glowing despite strong winds.",
+      "Other lights went out, but the lantern was protected by a simple cover.",
+      "Travelers followed its light and reached home safely.",
+      "The lantern proved that steady effort can guide others."
+    ],
+    moral: "Consistency and resilience make a lasting impact."
+  }
+};
+
+// ---------------- STATE ----------------
+let level = +localStorage.getItem("level");
+let score = +localStorage.getItem("score");
+let i = +localStorage.getItem("qIndex");
+
+title.innerText = "INTERMEDIATE LEVEL " + level;
+document.getElementById("score").innerText = score;
+
+// ---------------- FUNCTIONS ----------------
+load();
+
+function load(){
+  if(i === data[level].length){
+    showPopup(stories[level]);
+    return;
+  }
+
+  let q = data[level][i];
+  question.innerText = q.q;
+  options.innerHTML = "";
+
+  q.o.forEach((opt,idx)=>{
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = ()=>{
+      if(idx === q.a){
+        score += 5;
+        localStorage.setItem("score", score);
+        document.getElementById("score").innerText = score;
+      }
+
+      i++;
+      localStorage.setItem("qIndex", i);
+
+      if(i % 2 === 0 && i < data[level].length){
+        showPopup({ story:[ facts[level][(i/2)-1] ] });
+      } else {
+        load();
+      }
+    };
+    options.appendChild(btn);
+  });
+}
+
+// ---------------- POPUP ----------------
+function showPopup(content){
+  let html = "";
+
+  if(content.title){
+    html += `<h3>${content.title}</h3>`;
+  }
+
+  if(content.story){
+    content.story.forEach(line=>{
+      html += `<p>${line}</p>`;
+    });
+  }
+
+  if(content.moral){
+    html += `<strong>Moral:</strong><p>${content.moral}</p>`;
+  }
+
+  popupText.innerHTML = html;
+  popup.style.display = "flex";
+}
+
+function closePopup(){
+  popup.style.display = "none";
+
+  if(i === data[level].length){
+    let maxMarks = data[level].length * 5;
+    let percentage = (score / maxMarks) * 100;
+
+    if(percentage >= 60){
+      if(level < 3){
+        localStorage.setItem("level", level + 1);
+        localStorage.setItem("score", 0);
+        localStorage.setItem("qIndex", 0);
+        alert("Passed! Score: " + percentage.toFixed(0) + "%");
+        location.reload();
+      } else {
+        alert("🎉 All Levels Completed!");
+      }
+    } else {
+      alert("Failed! Score: " + percentage.toFixed(0) + "%");
+      location.href = "intermediate-quiz.html";
+    }
+  } else {
+    load();
+  }
+}
+</script>
+
+</body>
+</html>

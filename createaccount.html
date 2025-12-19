@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - NeuroLearn</title>
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+
+        /* Full background image */
+         body {
+  background-image: url('createaimg.png')no-repeat center center fixed;
+  padding:0;
+  display:block;
+ margin: 0 auto;
+
+ font-family: Arial, sans-serif;
+}
+ .bg {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+    }
+    .bg img {
+      width: 100%;
+      height: 100vh;
+  
+      object-fit: cover;
+    }
+
+        /* Header / Logo */
+       .top-left-text {
+ position: absolute;
+ top: 20px;
+ left: 55px;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text h1 {
+ margin: 0;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text p {
+ margin: 0;
+ color: rgb(227, 154, 9);
+}
+
+.top-left-text p {
+ margin: 0;
+color: rgb(227, 154, 9);
+}
+        /* Create account form */
+        .form-container {
+            background-color: #f080e0;
+            padding: 30px;
+            width: 300px;
+            border-radius: 15px;
+            text-align: center;
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .form-container h2 {
+            color: #1d1283;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 5px 10px;
+        }
+        .input-group .icon {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .input-group input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 8px;
+        }
+        .btn {
+            background: #31d4ff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .login-link {
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .login-link a {
+            color: #1d1283;
+            text-decoration:underline;
+        }
+
+        /* Combined animal image */
+        .animal {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg">
+    <img src="createaimg.png" alt="Full image">
+  </div>
+
+    <!-- Logo and slogan -->
+    <div class="top-left-text">
+<div class="top-left-text">
+<h1>NeuroLearn</h1>
+<p>Personalized Learning for Neurodiverse Students</p>
+ </div>
+</div>
+
+
+    <!-- Create Account Box -->
+    <div class="form-container">
+        <h2>CREATE ACCOUNT</h2>
+        <form>
+            <div class="input-group">
+                <span class="icon">📧</span>
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <span class="icon">👤</span>
+                <input type="text" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <span class="icon">🔒</span>
+                <input type="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <span class="icon">🔒</span>
+                <input type="password" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit" class="btn"onclick="window.location.href='Basicinfo.html'">Create account</button>
+        </form>
+        <div class="login-link">Already have an account? <a href="#" onclick="window.location.href='login page.html'">Login</a></div>
+    </div>
+
+   
+
+</body>
+</html>

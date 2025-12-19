@@ -1,0 +1,295 @@
+body {
+  background-image: url('landingpage.png')no-repeat center center fixed;
+  padding:0;
+  display:block;
+ margin: 0;
+
+ font-family: Arial, sans-serif;
+}
+.image-container {
+  position: relative; /* ✅ This makes children position inside it */
+  width: 100%;
+  margin: 0 auto;
+  
+
+}
+
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+       background-size: cover;
+       object-fit: cover;
+    }
+
+
+
+.top-left-text {
+ position: absolute;
+ top: 20px;
+ left: 55px;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text h1 {
+ margin: 0;
+ color: rgb(250, 49, 49);
+}
+
+.top-left-text p {
+ margin: 0;
+ color: rgb(227, 154, 9);
+}
+
+.top-left-text p {
+ margin: 0;
+color: rgb(227, 154, 9);
+}
+
+.top-right-nav {
+ position: absolute;
+ top: 55px;
+right: 30px;
+}
+
+.top-right-nav ul {
+ list-style: none;
+ margin: 0;
+ padding: 0;
+ display: flex;
+ gap: 50px; /* equal spacing between items */
+align-items: center; /* Added to vertically align nav items */
+}
+
+.top-right-nav ul li {
+display: inline;
+}
+
+.top-right-nav ul li a {
+ color: rgb(110, 48, 254);
+ text-decoration: none;
+ font-weight: bold;
+ transition: color 0.3s;
+}
+
+.top-right-nav ul li a:hover {
+color: rgb(206, 3, 3);
+}
+
+.login-container {
+ background-color: rgb(252, 85, 207); /* light purple background */
+ padding: 12px 35px;
+ border-radius: 25px;
+ display: flex;  /* Changed from inline-block */
+ align-items: center; /* Added to vertically center content */
+}
+
+.login-container  {
+ color: rgb(23, 92, 5); /* keep same link color */
+ font-weight: bold;
+ text-decoration: none;
+ transition: color 0.3s;
+}
+
+.login-container a:hover {
+ color: rgb(200, 4, 4); /* same hover color */
+}
+
+.below-nav-text {
+ position: absolute; /* position absolutely inside relative container */
+ top: 370px; /* adjust to place below nav */
+ right: 850px;  /* align right with nav */
+ max-width: 350px;/* control width */
+ color: white; /* text color for contrast */
+ font-family: 'Arial', sans-serif;
+ text-align: left; /* align text to the right */
+line-height: 1.2;
+}
+
+.below-nav-text h1,
+.below-nav-text h2,
+.below-nav-text h3 {
+ margin: 0;
+ font-weight: 700;
+ text-transform: uppercase;
+letter-spacing: 1.5px;
+}
+
+.below-nav-text h3 {
+ font-size: 1.5rem;
+margin-bottom: 4px;
+ color: #6e30fe; /* matching purple accent */
+}
+
+.below-nav-text h1 {
+ font-size: 3.3rem;
+ margin-bottom: 6px;
+}
+
+.below-nav-text h2 {
+ font-size: 2.3rem;
+ margin-bottom: 12px;
+color: #ceba03; /* highlight color */
+}
+
+.below-nav-text p {
+ margin: 0;
+ font-size: 1.6rem;
+ font-weight: 400;
+color: #f20a0a;  /* softer white for paragraph */
+}
+.create-container {
+  background-color: rgb(252, 85, 207);
+  padding: 12px 40px;
+  border-radius: 25px;
+  display:inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  position: absolute;
+  top: 440px;
+  right: 100px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.create-container a {
+  color: rgb(120, 226, 255);
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.create-container a:hover {
+  color: rgb(206, 3, 6);
+}
+
+
+.second-text {
+ position: absolute;
+ top: 1000px;  /* adjust so it’s below .below-nav-text (which was at top:100px) */
+ left: 700px; /* align with nav and .below-nav-text */
+ max-width: 350px;
+ color: rgb(243, 23, 217);
+ font-family: Arial, sans-serif;
+ font-size: 1.6rem;
+ line-height: 1.4;
+ text-align: right;
+}
+ .text-row {
+      position: absolute;
+      top: 1450px;
+      right:210px;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      gap: 120px;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .text-block {
+      flex: 1;
+      max-width: 350px;
+      text-align: center;
+    }
+
+    .text-block h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+       color: rgb(47, 254, 85);
+      text-transform: uppercase;
+    }
+
+    .text-block p {
+      margin: 0;
+      font-size: 1rem;
+       color: rgb(232, 34, 246);
+      line-height: 1.4;
+    }
+
+.about-us-heading {
+  position: absolute;
+  bottom: 1390px;   /* Adjust this to place it a bit above the paragraph */
+  left: 410px;
+  width: 400px;
+  text-align: center;
+  color: #ceba03;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  margin: 0;
+}
+
+.about-us-paragraph {
+  position: absolute;
+  bottom: 900px;  /* 30px from bottom */
+  left: 150px;
+  width: 500px;
+  color: #0492a5;
+  font-family: Arial, sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  text-align: center;
+  margin: 0;
+}
+.bottom-left-text {
+  position: absolute;
+  bottom: 30px;
+  left: 460px;
+  color: white;
+  font-family: Arial, sans-serif;
+  max-width: 200px;
+}
+
+.bottom-left-text h2 {
+  margin: 0 0 15px 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #ceba03; /* Highlight color */
+}
+
+.bottom-left-text h3 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #c2089c;
+  transition: color 0.3s;
+}
+
+.bottom-left-text h3:hover {
+  color: #6e30fe; /* Hover color */
+}
+
+.bottom-right-text {
+  position: absolute;
+  bottom: 80px;
+  right: 280px;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: left;
+  max-width: 200px;
+}
+
+.bottom-right-text h3 {
+  margin: 6px 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #f617b7;
+}
+
+
+
+img {
+ display: block;
+ max-width: 100%;
+ height: auto;
+}

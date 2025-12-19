@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>x
+<link rel="stylesheet" href="intermediate.css">
+</head>
+<body>
+<div class="image-container">
+<img src="2ndlanding.jpeg" alt="Full image">
+
+<!-- Top-left title -->
+<div class="top-left-text">
+<div class="top-left-text">
+<h1>NeuroLearn</h1>
+<p>Personalized Learning for Neurodiverse Students</p>
+ </div>
+</div>
+
+ <!-- Top-right navigation bar -->
+ <nav class="top-right-nav">
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Dashboard</a></li>
+<li><a href="#">Assessment</a></li>
+<li><a href="#">Profile</a></li>
+<li>
+<div class="login-container">
+<a href="#">Login</a>
+</div>
+</li>
+</ul>
+</nav>
+<div class="basic-container">
+  <a href="#">INTERMEDIATE</a>
+</div>
+
+<div class="card">
+  <div class="card-content">
+    <h2>LEVEL 1</h2>
+  <img src="round.png" alt="Card Image">
+  </div>
+  <div class="view-text" onclick="startLevel(1)">View</div>
+</div>
+
+<div class="card1">
+  <div class="card1-content">
+    <h2>LEVEL 2</h2>
+  <img src="contrast (2).png" alt="Card Image">
+  </div>
+  <div class="view1-text" onclick="startLevel(2)">View</div>
+</div>
+
+<div class="card2">
+  <div class="card2-content">
+    <h2>LEVEL 3</h2>
+  <img src="black-circle (2).png" alt="Card Image">
+  </div>
+  <div class="view2-text" onclick="startLevel(3)">View</div>
+</div>
+
+<div class="card3">
+  <div class="card3-content">
+  <img src="bookpen.png" alt="Card Image">
+  <h5>Read Write Dream Acheive</h5>
+  </div>
+  </div>
+
+    </div>
+  <script>
+function startLevel(level){
+  localStorage.setItem("level", level);
+  localStorage.setItem("score", 0);
+  localStorage.setItem("qIndex", 0);
+  window.location.href = "intermediate-quiz.html";
+}
+</script>
+
+    </body>
+    </html>
